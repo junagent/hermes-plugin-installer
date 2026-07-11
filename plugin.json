@@ -1,0 +1,25 @@
+{
+  "name": "hermes-plugin-installer",
+  "displayName": "Hermes Plugin Installer",
+  "description": "Hermes 多技能插件一键安装命令——从 GitHub 仓库批量安装 plugin 包内的所有 skill。补齐官方 hermes skills install 只支持单 skill 的缺口。",
+  "version": "1.0.0",
+  "author": {
+    "name": "junagent",
+    "email": "164005568@qq.com",
+    "github": "junagent"
+  },
+  "homepage": "https://github.com/junagent/hermes-plugin-installer",
+  "repository": "https://github.com/junagent/hermes-plugin-installer",
+  "license": "MIT",
+  "keywords": [
+    "hermes",
+    "plugin",
+    "skill-install",
+    "cli",
+    "tooling",
+    "ecosystem"
+  ],
+  "skills": [
+    "hermes-plugin-install"
+  ]
+}

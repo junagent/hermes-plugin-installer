@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# hermes-plugin-install — Install a multi-skill Hermes plugin repo from GitHub.
+# Wrapper auto-locates hermes_plugin_install.py next to itself.
+# Note: install to ~/bin or ~/.hermes/skills/ (standard Windows path) for correct
+# path resolution. Do not run directly from an MSYS-mapped /c/... temp dir.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -W 2>/dev/null || pwd)"
+exec python "${SCRIPT_DIR}/hermes_plugin_install.py" "$@"

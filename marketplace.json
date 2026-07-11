@@ -1,0 +1,23 @@
+{
+  "name": "hermes-plugin-installer",
+  "interface": {
+    "displayName": "Hermes Plugin Installer"
+  },
+  "plugins": [
+    {
+      "name": "hermes-plugin-installer",
+      "source": {
+        "source": "local",
+        "path": "./skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Tooling",
+      "skills": [
+        "hermes-plugin-install"
+      ]
+    }
+  ]
+}
