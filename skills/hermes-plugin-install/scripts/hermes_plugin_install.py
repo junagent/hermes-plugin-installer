@@ -21,6 +21,67 @@ import sys
 import tempfile
 
 
+def self_setup():
+    """Symlink hermes-plugin-install + hermes-plugin-publish into ~/bin.
+    Called via `hermes-plugin-install --self-setup` after the installer
+    plugin is installed. Resolves the scripts dir from common install locations."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    home = os.path.expanduser("~")
+
+    # Candidate locations for the scripts/ dir (in priority order)
+    candidates = [
+        os.path.join(here, "scripts"),                              # ran from inside scripts/
+        here,                                                        # scripts are beside this file
+        os.path.join(home, ".hermes", "skills", "hermes-plugin-install", "scripts"),
+        os.path.join(home, "AppData", "Local", "hermes", "skills", "hermes-plugin-install", "scripts"),
+    ]
+    scripts_dir = None
+    for c in candidates:
+        if os.path.isfile(os.path.join(c, "hermes-plugin-install")):
+            scripts_dir = c
+            break
+    if not scripts_dir:
+        # last resort: search the skills tree
+        search_root = os.path.join(home, ".hermes", "skills")
+        for root, dirs, files in os.walk(search_root):
+            if "hermes-plugin-install" in files and "hermes_plugin_publish.py" in files:
+                scripts_dir = root
+                break
+    if not scripts_dir:
+        raise SystemExit("Could not locate installer scripts. Run this from the installed plugin dir or pass --self-setup after `hermes skills install .../hermes-plugin-install`.")
+
+    bin_dir = os.path.join(home, "bin")
+    os.makedirs(bin_dir, exist_ok=True)
+
+    cmds = ["hermes-plugin-install", "hermes-plugin-publish"]
+    linked = []
+    for cmd in cmds:
+        src = os.path.join(scripts_dir, cmd)
+        if not os.path.exists(src):
+            print(f"  [skip] {cmd} not found at {src}")
+            continue
+        dst = os.path.join(bin_dir, cmd)
+        try:
+            if os.path.islink(dst) or os.path.exists(dst):
+                os.remove(dst)
+            os.symlink(os.path.abspath(src), dst)
+            linked.append(cmd)
+            print(f"  [link] {dst} -> {os.path.abspath(src)}")
+        except Exception as e:
+            try:
+                shutil.copy2(src, dst)
+                linked.append(cmd)
+                print(f"  [copy] {dst} (symlink failed: {e})")
+            except Exception as e2:
+                print(f"  [FAIL] {cmd}: {e2}")
+    if linked:
+        print(f"\n[✓] Linked {len(linked)} command(s) into {bin_dir}")
+        print(f"    Make sure {bin_dir} is in your PATH.")
+    else:
+        print("\n[!] Nothing linked.")
+    return 0
+
+
 def run(cmd, check=True):
     print(f"  $ {' '.join(cmd)}")
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -72,13 +133,19 @@ def discover_skills(repo_dir: str):
 
 def main():
     ap = argparse.ArgumentParser(description="Install a multi-skill Hermes plugin from GitHub")
-    ap.add_argument("repo", help="owner/repo (e.g. junagent/hermes-quant-plugin)")
+    ap.add_argument("repo", nargs="?", help="owner/repo (e.g. junagent/hermes-quant-plugin)")
     ap.add_argument("--yes", "-y", action="store_true", help="Skip confirmation")
     ap.add_argument("--force", action="store_true",
                     help="Install despite blocked security scan verdict")
+    ap.add_argument("--self-setup", action="store_true",
+                    help="Symlink hermes-plugin-install + hermes-plugin-publish into ~/bin")
     args = ap.parse_args()
 
-    repo = args.repo
+    if args.self_setup:
+        sys.exit(self_setup())
+
+    if not args.repo:
+        ap.error("repo is required unless --self-setup is given")
     if repo.startswith("http"):
         # extract owner/repo from URL
         repo = repo.rstrip("/").split("github.com/")[-1].replace(".git", "")

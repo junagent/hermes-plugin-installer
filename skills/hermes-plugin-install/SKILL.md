@@ -29,13 +29,15 @@ Hermes 插件生态双向工具箱：**一键安装** + **一键发布**。
 ## 安装（用户侧，一次性）
 
 ```bash
-# 1. 装这个 plugin
+# 装这个 plugin
 hermes skills install junagent/hermes-plugin-installer/hermes-plugin-install --yes
 
-# 2. 把命令加入 PATH（二选一）
-ln -s ~/.hermes/skills/hermes-plugin-install/scripts/hermes-plugin-install ~/bin/hermes-plugin-install
-ln -s ~/.hermes/skills/hermes-plugin-install/scripts/hermes-plugin-publish ~/bin/hermes-plugin-publish
-# 或：export PATH="$HOME/.hermes/skills/hermes-plugin-install/scripts:$PATH"
+# 2. 一键软链到 ~/bin（免手动）
+hermes-plugin-install --self-setup
+
+# 验证
+hermes-plugin-install --help
+hermes-plugin-publish --help
 ```
 
 wrapper 基于自身位置自动定位 `.py`，装到标准 Windows 路径（`~/bin` 或 `~/.hermes/skills/`）后任意目录可用。

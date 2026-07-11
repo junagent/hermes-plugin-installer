@@ -17,11 +17,16 @@ Hermes 多技能插件一键安装命令。从 GitHub 仓库批量安装 plugin 
 # 1. 装这个 plugin
 hermes skills install junagent/hermes-plugin-installer/hermes-plugin-install --yes
 
-# 2. 把命令加入 PATH
-ln -s ~/.hermes/skills/hermes-plugin-install/scripts/hermes-plugin-install ~/bin/hermes-plugin-install
-ln -s ~/.hermes/skills/hermes-plugin-install/scripts/hermes-plugin-publish ~/bin/hermes-plugin-publish
-# 或：export PATH="$HOME/.hermes/skills/hermes-plugin-install/scripts:$PATH"
+# 2. 一键软链命令到 ~/bin（免手动 ln）
+hermes-plugin-install --self-setup
+
+# 3. 验证
+hermes-plugin-install --help
+hermes-plugin-publish --help
 ```
+
+`--self-setup` 会自动把 `hermes-plugin-install` 和 `hermes-plugin-publish` 软链到 `~/bin`（Windows 下若软链权限不足则回退为复制）。
+确保 `~/bin` 在 PATH 中（本机已默认包含 `C:\Users\16400\bin`）。
 
 wrapper 基于自身位置自动定位 `.py`，装到标准 Windows 路径（`~/bin` 或 `~/.hermes/skills/`）后任意目录可用。
 **注意**：不要在 MSYS 虚拟路径（`/c/...` 临时目录）下直接执行脚本。
@@ -34,6 +39,9 @@ hermes-plugin-install junagent/hermes-quant-plugin --yes --force
 
 # 发布本地 skill 到 GitHub
 hermes-plugin-publish software-development/windows-python-env --yes
+
+# 给当前用户一键软链命令（装完 installer 后）
+hermes-plugin-install --self-setup
 ```
 
 ## 跨平台兼容
