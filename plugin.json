@@ -1,8 +1,8 @@
 {
   "name": "hermes-plugin-installer",
   "displayName": "Hermes Plugin Installer",
-  "description": "Hermes 多技能插件一键安装命令——从 GitHub 仓库批量安装 plugin 包内的所有 skill。补齐官方 hermes skills install 只支持单 skill 的缺口。",
-  "version": "1.0.0",
+  "description": "Hermes 插件生态双向工具箱：一键安装（从GitHub批量装plugin包内所有skill）+ 一键发布（本地skill打包上传GitHub）。补齐官方 hermes skills install 只支持单 skill 的缺口。",
+  "version": "1.1.0",
   "author": {
     "name": "junagent",
     "email": "164005568@qq.com",
@@ -15,6 +15,7 @@
     "hermes",
     "plugin",
     "skill-install",
+    "skill-publish",
     "cli",
     "tooling",
     "ecosystem"
